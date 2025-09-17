@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌙 بنك الأقمار — نسخة محسّنة</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <main>
+    <section id="tab-add" class="panel" data-panel>
+      <h2>➕ إضافة قمر جديد</h2>
+      <div class="row">
+        <div class="col">
+          <label class="small">اسم القمر</label>
+          <input id="memberName" type="text" placeholder="مثال: قمر الفجر" aria-label="اسم القمر">
+        </div>
+        <div class="col">
+          <label class="small">الرصيد الابتدائي (¥)</label>
+          <input id="memberBalance" type="number" value="0" min="0" aria-label="الرصيد الابتدائي">
+        </div>
+        <div style="min-width:160px;">
+          <button id="addBtn" class="btn btn-primary">إضافة قمر</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-stats" class="panel" data-panel hidden>
+      <h2>📊 إحصائيات</h2>
+      <div class="stat-wrap">
+        <div class="stat-circle">
+          <div class="val" id="totalBalance">0 ¥</div>
+        </div>
+        <div>
+          <div id="statDetails" class="stat-details"></div>
+          <div style="margin-top:12px">
+            <label class="small">ترتيب العرض</label>
+            <select id="sortSelect">
+              <option value="name">ترتيب حسب الاسم</option>
+              <option value="balance">ترتيب حسب الرصيد</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:24px">
+        <canvas id="pieChart" style="max-width:720px"></canvas>
+      </div>
+    </section>
+
+    <section id="tab-report" class="panel" data-panel hidden>
+      <h2>📄 كشف الحساب</h2>
+      <p style="color:var(--muted)">تنزيل تقرير نصي (TXT) مزخرف، مرتب أبجديًا ومجمّع حسب الحروف.</p>
+      <div style="margin-top:12px">
+        <button id="downloadReport" class="btn btn-primary">⬇️ تنزيل كشف الحساب</button>
+      </div>
+    </section>
+
+    <section id="tab-backup" class="panel" data-panel hidden>
+      <h2>💾 النسخ الاحتياطي</h2>
+      <p style="color:var(--muted)">تصدير واستيراد البيانات بصيغة CSV.</p>
+      <div style="margin-top:12px">
+        <button id="downloadCsv" class="btn btn-accent">📤 تصدير CSV</button>
+        <label for="importFile" class="btn">📥 استيراد CSV</label>
+        <input type="file" id="importFile" accept=".csv" style="display:none;" />
+      </div>
+    </section>
+
+    <section id="tab-list" class="panel" data-panel hidden>
+      <h2>📜 قائمة الأقمار</h2>
+      <div class="row">
+        <div class="col">
+          <input id="globalSearch" type="text" placeholder="🔍 ابحث عن قمر..." aria-label="بحث">
+        </div>
+        <div class="col">
+          <select id="sortSelectList">
+            <option value="name">ترتيب حسب الاسم</option>
+            <option value="balance">ترتيب حسب الرصيد</option>
+          </select>
+        </div>
+      </div>
+      <div id="listArea" style="margin-top:20px"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-bar">
+    <button class="bottom-btn active" data-tab="tab-add">➕<span class="label">إضافة</span></button>
+    <button class="bottom-btn" data-tab="tab-list">📜<span class="label">القائمة</span></button>
+    <button class="bottom-btn" data-tab="tab-stats">📊<span class="label">إحصائيات</span></button>
+    <button class="bottom-btn" data-tab="tab-report">📄<span class="label">كشف</span></button>
+    <button class="bottom-btn" data-tab="tab-backup">💾<span class="label">نسخ</span></button>
+  </nav>
+
+  <div class="toast-wrap" id="toasts" aria-live="polite"></div>
+
+  <div id="modalRoot" style="display:none"></div>
+
+  <audio id="pingAudio" src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=" preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
